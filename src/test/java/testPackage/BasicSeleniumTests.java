@@ -40,6 +40,20 @@ public class BasicSeleniumTests {
         Assert.assertEquals(currentPageTitle, "Google");
     }
 
+    @Test
+    public void testDuckDuckGoTitle() {
+        // Navigate to DuckDuckGo
+        driver.get("https://duckduckgo.com/");
+
+        // Get actual title
+        String actualTitle = driver.getTitle();
+        System.out.println("Actual Page Title is: " + actualTitle);
+
+        // Assert that the page title is "Google"
+        Assert.assertEquals(actualTitle, "Google", "Page title does not match Google!");
+    }
+
+
     public static ChromeOptions getOptimizedOptions() {
         ChromeOptions options = new ChromeOptions();
 
