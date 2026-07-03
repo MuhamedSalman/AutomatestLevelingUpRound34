@@ -13,8 +13,25 @@ public class BasicSeleniumTests {
     // TestNG >> Test Suite >> Test >> Test Class >> Test Method
     // new browser session > browser action > element identification > element action > get element info / get browser info > checkpoint
     // Assertion (Hard Assertion) X Verification (Soft Assertion)
-    WebDriver driver;
 
+    WebDriver driver;
+    public static ChromeOptions getOptimizedOptions() {
+        ChromeOptions options = new ChromeOptions();
+
+        // Essential execution mode
+        // options.addArguments("--headless");
+
+        // CI/CD-specific stability
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        // Performance & consistency
+        options.addArguments("--disable-extensions");
+        options.addArguments("--window-size=1920,1080");
+        options.addArguments("--window-position=0,0");
+
+        return options;
+    }
     @BeforeMethod
     public void setUp() {
         driver = new ChromeDriver(getOptimizedOptions());
@@ -53,21 +70,4 @@ public class BasicSeleniumTests {
         Assert.assertEquals(actualTitle, "Google", "Page title does not match Google!");
     }
 
-
-    public static ChromeOptions getOptimizedOptions() {
-        ChromeOptions options = new ChromeOptions();
-
-        // Essential execution mode
-//        options.addArguments("--headless");
-
-        // CI/CD-specific stability
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-
-        // Performance & consistency
-        options.addArguments("--disable-extensions");
-        options.addArguments("--window-size=1920,1080");
-
-        return options;
-    }
 }
